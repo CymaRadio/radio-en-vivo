@@ -25,16 +25,41 @@
       width: 100%;
       margin-top: 1rem;
     }
+    #aviso {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-top: 0.75rem;
+    }
   </style>
 </head>
 <body>
   <main class="caja">
     <h1>Cyma 103.3</h1>
     <p>Señal en vivo</p>
-    <audio controls preload="none">
-      <source src="PEGAR_TU_URL_AQUI" />
-      Tu navegador no soporta audio HTML5.
+    <audio id="radio" controls autoplay>
+      <source src="https://morcast.caster.fm:14955/4frwC?token=e9a533504adb27eed69e441bc37e8cd6" type="audio/ogg; codecs=opus" />
+      Tu navegador no soporta audio en vivo.
     </audio>
+    <p id="aviso">Si no arranca automáticamente, pulsa en cualquier parte o dale a Play.</p>
   </main>
+
+  <script>
+    const radio = document.getElementById('radio');
+    const aviso = document.getElementById('aviso');
+
+    function intentarReproducir() {
+      radio.play().then(() => {
+        aviso.textContent = 'Reproduciendo en vivo';
+      }).catch(() => {
+        // El navegador bloqueó el autoplay hasta que el usuario interactúe
+        document.body.addEventListener('click', () => {
+          radio.play();
+          aviso.textContent = 'Reproduciendo en vivo';
+        }, { once: true });
+      });
+    }
+
+    window.addEventListener('load', intentarReproducir);
+  </script>
 </body>
 </html>

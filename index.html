@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyma 103.3 - En Vivo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #111;
+      color: #f5f5f5;
+    }
+    .caja {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 12px;
+      background: #1c1c1c;
+      width: min(90vw, 420px);
+    }
+    audio {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="caja">
+    <h1>Cyma 103.3</h1>
+    <p>Señal en vivo</p>
+    <audio controls preload="none">
+      <source src="PEGAR_TU_URL_AQUI" />
+      Tu navegador no soporta audio HTML5.
+    </audio>
+  </main>
+</body>
+</html>

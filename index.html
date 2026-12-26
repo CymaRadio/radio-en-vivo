@@ -28,10 +28,6 @@
             font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
         }
 
-        .font-brass {
-            font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
-        }
-
         body {
             background-color: #140d09;
             background-image: radial-gradient(circle at 50% 35%, #2d1a0f 0%, #160d08 55%, #090503 100%);
@@ -607,16 +603,20 @@
 
         .live-badge.is-live { color: #fbbf24; }
 
-        /* Anclaje fuera de vista sin display:none para que Caster.fm inicialice */
-        .caster-anchor {
+        .caster-stealth-host {
             position: fixed;
-            bottom: 0;
-            right: 0;
-            width: 4px;
-            height: 4px;
+            width: 1px;
+            height: 1px;
+            left: -9999px;
+            top: 0;
             opacity: 0.001;
             overflow: hidden;
-            z-index: 1;
+            pointer-events: none;
+        }
+
+        #casterWidget, #casterWidget * {
+            max-width: 1px !important;
+            max-height: 1px !important;
         }
 
         @media (max-width: 639px) {
@@ -835,7 +835,7 @@
 
     <footer class="vintage-table"></footer>
 
-    <div id="casterAnchor" class="caster-anchor" aria-hidden="true">
+    <div class="caster-stealth-host" aria-hidden="true">
         <div
             id="casterWidget"
             data-type="newStreamPlayer"
@@ -874,102 +874,94 @@
             const volumeKnob = document.getElementById('volumeKnob');
             const volValue = document.getElementById('volValue');
             const tuneKnob = document.getElementById('tuneKnob');
-            const casterWidget = document.getElementById('casterWidget');
-
-            function findCasterMedia() {
-                if (!casterWidget) return null;
-                const localMedia = casterWidget.querySelector('audio, video');
-                if (localMedia) return localMedia;
-                const iframes = document.querySelectorAll('iframe');
-                for (const frame of iframes) {
-                    if (frame.src && frame.src.indexOf('caster.fm') !== -1) {
-                        return frame;
-                    }
-                }
-                return null;
-            }
+            const widget = document.getElementById('casterWidget');
 
             function applyVolume() {
-                const volKnobAngle = (volume * 270) - 135;
-                volumeKnob.style.transform = `rotate(${volKnobAngle}deg)`;
+                volumeKnob.style.transform = `rotate(${(volume * 270) - 135}deg)`;
                 volValue.textContent = `${Math.round(volume * 100)}%`;
 
-                const localMedia = casterWidget && casterWidget.querySelector('audio, video');
-                if (localMedia) {
-                    try { localMedia.volume = volume; } catch (_) {}
+                const media = widget && widget.querySelector('audio, video');
+                if (media) {
+                    try { media.volume = volume; } catch (_) {}
                 }
             }
 
             function updateUI() {
                 freqDisplay.textContent = FIXED_FREQUENCY.toFixed(1);
-                const needleAngle = ((FIXED_FREQUENCY - 88.0) / 20.0) * 130 - 65;
-                tunerNeedleGroup.style.transform = `rotate(${needleAngle}deg)`;
-                const tuneKnobAngle = ((FIXED_FREQUENCY - 88.0) / 20.0) * 300 - 150;
-                tuneKnob.style.transform = `rotate(${tuneKnobAngle}deg)`;
+                tunerNeedleGroup.style.transform = `rotate(${((FIXED_FREQUENCY - 88.0) / 20.0) * 130 - 65}deg)`;
+                tuneKnob.style.transform = `rotate(${((FIXED_FREQUENCY - 88.0) / 20.0) * 300 - 150}deg)`;
                 applyVolume();
                 powerBtn.setAttribute('aria-pressed', String(isPowerOn));
 
                 const targets = [freqDisplay, fmLabel, stationName];
-                if (!isPowerOn) {
-                    radioCabinet.classList.remove('power-on');
-                    speakerCloth.classList.remove('power-on');
-                    magicEye.classList.remove('power-on');
-                    dialWindow.classList.remove('power-on');
-                    powerLed.classList.remove('pilot-on');
-                    powerLed.classList.add('pilot-off');
-                    powerBtn.textContent = 'ENCENDER';
-                    liveBadge.textContent = 'En espera';
-                    liveBadge.classList.remove('is-live');
-                    scaleLabels.classList.remove('power-on');
-                    targets.forEach(el => { el.classList.remove('amber-glow'); el.classList.add('amber-off'); });
-                    stationName.textContent = 'APAGADO';
-                    magicEyeShadow.style.transform = 'scale(1)';
-                    return;
-                }
-
-                radioCabinet.classList.add('power-on');
-                speakerCloth.classList.add('power-on');
-                magicEye.classList.add('power-on');
-                dialWindow.classList.add('power-on');
-                powerLed.classList.remove('pilot-off');
-                powerLed.classList.add('pilot-on');
-                powerBtn.textContent = 'APAGAR';
-                liveBadge.textContent = '● EN VIVO';
-                liveBadge.classList.add('is-live');
-                scaleLabels.classList.add('power-on');
-                targets.forEach(el => { el.classList.remove('amber-off'); el.classList.add('amber-glow'); });
-                stationName.textContent = 'EN LA CIMA FM';
-                magicEyeShadow.style.transform = 'scale(0.28)';
+                radioCabinet.classList.toggle('power-on', isPowerOn);
+                speakerCloth.classList.toggle('power-on', isPowerOn);
+                magicEye.classList.toggle('power-on', isPowerOn);
+                dialWindow.classList.toggle('power-on', isPowerOn);
+                scaleLabels.classList.toggle('power-on', isPowerOn);
+                powerLed.className = `power-led ${isPowerOn ? 'pilot-on' : 'pilot-off'}`;
+                powerBtn.textContent = isPowerOn ? 'APAGAR' : 'ENCENDER';
+                liveBadge.textContent = isPowerOn ? '● EN VIVO' : 'En espera';
+                liveBadge.classList.toggle('is-live', isPowerOn);
+                targets.forEach(el => {
+                    el.classList.toggle('amber-glow', isPowerOn);
+                    el.classList.toggle('amber-off', !isPowerOn);
+                });
+                stationName.textContent = isPowerOn ? 'EN LA CIMA FM' : 'APAGADO';
+                magicEyeShadow.style.transform = isPowerOn ? 'scale(0.28)' : 'scale(1)';
             }
 
-            function triggerCasterPlayback(shouldPlay) {
-                try {
-                    const localMedia = casterWidget && casterWidget.querySelector('audio, video');
-                    if (localMedia) {
-                        localMedia.volume = volume;
+            function findPlayableTarget() {
+                if (!widget) return null;
+                const media = widget.querySelector('audio, video');
+                if (media) return { type: 'media', el: media };
+
+                const btn = widget.querySelector(
+                    'button, [role="button"], .cstrPlay, .play-btn, [class*="play"]'
+                );
+                if (btn) return { type: 'button', el: btn };
+
+                const frame = widget.querySelector('iframe') || document.querySelector('iframe[src*="caster.fm"]');
+                if (frame) return { type: 'iframe', el: frame };
+
+                return null;
+            }
+
+            function pressCasterPlay(shouldPlay, attempt = 0) {
+                const target = findPlayableTarget();
+
+                if (target && target.type === 'media') {
+                    try {
+                        target.el.volume = volume;
                         if (shouldPlay) {
-                            localMedia.play().catch(() => {});
+                            const p = target.el.play();
+                            if (p && typeof p.catch === 'function') {
+                                p.catch(() => {
+                                    if (liveBadge) liveBadge.textContent = 'Bloqueado por navegador';
+                                });
+                            }
                         } else {
-                            localMedia.pause();
+                            target.el.pause();
                         }
                         return true;
-                    }
+                    } catch (_) {}
+                }
 
-                    const btn = casterWidget && casterWidget.querySelector('button, [role="button"], .play-btn, .cstrPlay');
-                    if (btn) {
-                        btn.click();
+                if (target && target.type === 'button') {
+                    try {
+                        target.el.click();
                         return true;
-                    }
+                    } catch (_) {}
+                }
 
-                    const frame = findCasterMedia();
-                    if (frame && frame.contentWindow) {
-                        frame.contentWindow.postMessage(
-                            JSON.stringify({ action: shouldPlay ? 'play' : 'pause' }),
-                            '*'
-                        );
-                        return true;
-                    }
-                } catch (_) {}
+                if (shouldPlay && attempt < 4) {
+                    setTimeout(() => pressCasterPlay(true, attempt + 1), 450);
+                    return false;
+                }
+
+                if (shouldPlay && liveBadge) {
+                    liveBadge.textContent = 'Requiere clic en widget';
+                }
                 return false;
             }
 
@@ -999,12 +991,7 @@
             powerBtn.addEventListener('click', () => {
                 isPowerOn = !isPowerOn;
                 updateUI();
-                const ok = triggerCasterPlayback(isPowerOn);
-                if (isPowerOn && !ok) {
-                    setTimeout(() => {
-                        triggerCasterPlayback(true);
-                    }, 800);
-                }
+                pressCasterPlay(isPowerOn, 0);
             });
 
             updateUI();

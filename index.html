@@ -16,19 +16,10 @@
     }
     .caja {
       text-align: center;
-      padding: 2rem;
+      padding: 1.5rem;
       border-radius: 12px;
       background: #1c1c1c;
-      width: min(90vw, 420px);
-    }
-    audio {
-      width: 100%;
-      margin-top: 1rem;
-    }
-    #aviso {
-      font-size: 0.9rem;
-      color: #aaa;
-      margin-top: 0.75rem;
+      width: min(94vw, 520px);
     }
   </style>
 </head>
@@ -36,30 +27,12 @@
   <main class="caja">
     <h1>Cyma 103.3</h1>
     <p>Señal en vivo</p>
-    <audio id="radio" controls autoplay>
-      <source src="https://morcast.caster.fm:14955/4frwC?token=e9a533504adb27eed69e441bc37e8cd6" type="audio/ogg; codecs=opus" />
-      Tu navegador no soporta audio en vivo.
-    </audio>
-    <p id="aviso">Si no arranca automáticamente, pulsa en cualquier parte o dale a Play.</p>
+    <div data-type="newStreamPlayer" data-publicToken="4a065a0d-ba9c-420a-b127-dc943d590119" data-theme="dark" data-color="e81e4d" data-channelId="a381fb5a-c4b1-45a8-b2b7-70abdbbecaba" data-rendered="false" class="cstrEmbed">
+      <a href="https://www.caster.fm">Shoutcast Hosting</a>
+      <a href="https://www.caster.fm">Stream Hosting</a>
+      <a href="https://www.caster.fm">Radio Server Hosting</a>
+    </div>
+    <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
   </main>
-
-  <script>
-    const radio = document.getElementById('radio');
-    const aviso = document.getElementById('aviso');
-
-    function intentarReproducir() {
-      radio.play().then(() => {
-        aviso.textContent = 'Reproduciendo en vivo';
-      }).catch(() => {
-        // El navegador bloqueó el autoplay hasta que el usuario interactúe
-        document.body.addEventListener('click', () => {
-          radio.play();
-          aviso.textContent = 'Reproduciendo en vivo';
-        }, { once: true });
-      });
-    }
-
-    window.addEventListener('load', intentarReproducir);
-  </script>
 </body>
 </html>

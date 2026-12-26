@@ -6,71 +6,380 @@
     <title>En La Cima FM - Radio Vintage Tipo Catedral</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
     <style>
         *, *::before, *::after { box-sizing: border-box; }
+
         html, body {
-            margin: 0; padding: 0; width: 100%; min-height: 100vh; min-height: 100dvh;
-            overflow-x: clip; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            color: #e7e5e4; background-color: #140d09;
-            background-image: radial-gradient(circle at 50% 35%, #2d1a0f 0%, #160d08 55%, #090503 100%);
-            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: clip;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #e7e5e4;
         }
+
         .font-mono-retro { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; }
-        .app-header { width: 100%; text-align: center; padding: 1.25rem 1rem 0.5rem 1rem; z-index: 10; }
-        .app-eyebrow { margin: 0 0 0.25rem 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: rgba(251, 191, 36, 0.8); font-weight: 500; }
-        .app-subtitle { margin: 0 auto; max-width: 28rem; font-size: 0.85rem; color: #a8a29e; line-height: 1.4; }
+        .font-brass { font-family: 'Cinzel', Georgia, 'Times New Roman', serif; }
+
+        body {
+            background-color: #140d09;
+            background-image: radial-gradient(circle at 50% 35%, #2d1a0f 0%, #160d08 55%, #090503 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-header {
+            width: 100%;
+            text-align: center;
+            padding: 1.25rem 1rem 0.5rem 1rem;
+            z-index: 10;
+        }
+
+        .app-eyebrow {
+            margin: 0 0 0.25rem 0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: rgba(251, 191, 36, 0.8);
+            font-weight: 500;
+        }
+
+        .app-subtitle {
+            margin: 0 auto;
+            max-width: 28rem;
+            font-size: 0.85rem;
+            color: #a8a29e;
+            line-height: 1.4;
+        }
+
         .app-subtitle strong.hl-gold { color: #fcd34d; }
         .app-subtitle strong.hl-soft { color: rgba(253, 230, 138, 0.9); }
-        .app-main { flex: 1 1 auto; width: 100%; padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
-        .radio-stage { position: relative; width: 100%; max-width: 430px; display: flex; flex-direction: column; align-items: center; }
+
+        .app-main {
+            flex: 1 1 auto;
+            width: 100%;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .radio-stage {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .cathedral-cabinet {
-            width: 100%; padding: 1.25rem 1.5rem 1rem 1.5rem; border-radius: 210px 210px 22px 22px;
+            width: 100%;
+            padding: 1.25rem 1.5rem 1rem 1.5rem;
+            border-radius: 210px 210px 22px 22px;
             background-color: #3d1d11;
-            background-image: repeating-linear-gradient(90deg, rgba(255, 210, 160, 0.025) 0px, rgba(255, 210, 160, 0.025) 2px, transparent 2px, transparent 7px),
+            background-image:
+                repeating-linear-gradient(90deg, rgba(255, 210, 160, 0.025) 0px, rgba(255, 210, 160, 0.025) 2px, transparent 2px, transparent 7px),
                 radial-gradient(ellipse at 50% 15%, rgba(168, 92, 48, 0.55) 0%, rgba(74, 34, 18, 0.2) 50%, rgba(25, 10, 5, 0.85) 100%),
                 linear-gradient(90deg, #220e07 0%, #4e2413 18%, #632f19 50%, #4a2212 82%, #1d0c06 100%);
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 80px rgba(245, 158, 11, 0.06), inset 0 4px 10px rgba(255, 200, 140, 0.28), inset 0 -6px 14px rgba(0, 0, 0, 0.75);
-            border: 3px solid #6b3d20; position: relative; display: flex; flex-direction: column; align-items: center; overflow-x: clip; transition: box-shadow 0.6s ease;
+            border: 3px solid #6b3d20;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: clip;
+            transition: box-shadow 0.6s ease;
         }
-        .cathedral-cabinet.power-on { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.92), 0 0 110px rgba(245, 158, 11, 0.16), inset 0 4px 12px rgba(255, 215, 155, 0.35), inset 0 -6px 14px rgba(0, 0, 0, 0.75); }
-        .brass-trim { width: 100%; padding: 1.25rem 1rem; border-radius: 196px 196px 14px 14px; border: 2px solid rgba(212, 165, 86, 0.45); box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6), 0 0 6px rgba(212, 165, 86, 0.18); display: flex; flex-direction: column; align-items: center; }
-        .cathedral-base { width: 108%; height: 28px; margin-top: -4px; border-radius: 2px 2px 8px 8px; background: linear-gradient(90deg, #1b0c06 0%, #4a2212 15%, #5e2c17 50%, #4a2212 85%, #1b0c06 100%); border-top: 2px solid #8a5a32; border-bottom: 3px solid #140804; z-index: 10; }
-        .desktop-shadow { width: 114%; height: 16px; margin-top: -8px; background: rgba(0, 0, 0, 0.7); filter: blur(12px); border-radius: 9999px; }
-        .desktop-indicator { margin-top: 1.5rem; display: flex; align-items: center; justify-content: center; }
-        .indicator-pill { display: flex; align-items: center; gap: 0.5rem; font-size: 12px; padding: 0.4rem 1rem; border-radius: 9999px; background: rgba(28, 25, 23, 0.9); border: 1px solid rgba(245, 158, 11, 0.4); color: #fef3c7; }
-        .pulse-dot { width: 8px; height: 8px; border-radius: 9999px; background: #fbbf24; animation: dotPulse 1.5s ease-in-out infinite; }
-        @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-        .vintage-table { width: 100%; height: 44px; margin-top: -24px; background: linear-gradient(180deg, #24140b 0%, #160c07 40%, #0d0704 100%); z-index: 0; }
-        .speaker-cloth { position: relative; width: 260px; height: 172px; border-radius: 999px 999px 0 0; overflow: hidden; border: 2px solid #6e4726; display: flex; align-items: flex-end; justify-content: center; background-color: #261b12; background-image: repeating-linear-gradient(45deg, rgba(212, 165, 86, 0.08) 0px, rgba(212, 165, 86, 0.08) 1px, transparent 1px, transparent 5px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.35) 0px, rgba(0, 0, 0, 0.35) 1px, transparent 1px, transparent 5px); }
+
+        .cathedral-cabinet.power-on {
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.92), 0 0 110px rgba(245, 158, 11, 0.16), inset 0 4px 12px rgba(255, 215, 155, 0.35), inset 0 -6px 14px rgba(0, 0, 0, 0.75);
+        }
+
+        .brass-trim {
+            width: 100%;
+            padding: 1.25rem 1rem 1.25rem 1rem;
+            border-radius: 196px 196px 14px 14px;
+            border: 2px solid rgba(212, 165, 86, 0.45);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6), 0 0 6px rgba(212, 165, 86, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cathedral-base {
+            width: 108%;
+            height: 28px;
+            margin-top: -4px;
+            border-radius: 2px 2px 8px 8px;
+            background: linear-gradient(90deg, #1b0c06 0%, #4a2212 15%, #5e2c17 50%, #4a2212 85%, #1b0c06 100%);
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.9), inset 0 2px 3px rgba(255, 210, 150, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.8);
+            border-top: 2px solid #8a5a32;
+            border-bottom: 3px solid #140804;
+            z-index: 10;
+        }
+
+        .desktop-shadow {
+            width: 114%;
+            height: 16px;
+            margin-top: -8px;
+            background: rgba(0, 0, 0, 0.7);
+            filter: blur(12px);
+            border-radius: 9999px;
+        }
+
+        .desktop-indicator {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .indicator-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 12px;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            background: rgba(28, 25, 23, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fef3c7;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #fbbf24;
+            animation: dotPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .vintage-table {
+            width: 100%;
+            height: 44px;
+            margin-top: -24px;
+            background: linear-gradient(180deg, #24140b 0%, #160c07 40%, #0d0704 100%);
+            box-shadow: inset 0 1px 0 rgba(217, 155, 82, 0.2);
+            z-index: 0;
+        }
+
+        .speaker-cloth {
+            position: relative;
+            width: 260px;
+            height: 172px;
+            border-radius: 999px 999px 0 0;
+            overflow: hidden;
+            border: 2px solid #6e4726;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            flex-shrink: 0;
+            background-color: #261b12;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(212, 165, 86, 0.08) 0px, rgba(212, 165, 86, 0.08) 1px, transparent 1px, transparent 5px),
+                repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.35) 0px, rgba(0, 0, 0, 0.35) 1px, transparent 1px, transparent 5px);
+            box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.95);
+            transition: box-shadow 0.6s ease;
+        }
+
         .speaker-cloth.power-on { animation: tubeGlow 1s ease-in-out infinite alternate; }
-        @keyframes tubeGlow { 0% { box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.22); background-color: #2d1d10; } 100% { box-shadow: inset 0 0 58px rgba(251, 191, 36, 0.52); background-color: #3f2612; } }
+
+        @keyframes tubeGlow {
+            0% { box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.22), inset 0 6px 24px rgba(0, 0, 0, 0.88); background-color: #2d1d10; }
+            100% { box-shadow: inset 0 0 58px rgba(251, 191, 36, 0.52), inset 0 6px 20px rgba(0, 0, 0, 0.72); background-color: #3f2612; }
+        }
+
         #sunburstSvg { display: block; width: 100%; height: 100%; pointer-events: none; }
         .center-stack { width: 100%; display: flex; flex-direction: column; align-items: center; }
-        .magic-eye-row { margin: 0.75rem 0; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
-        .magic-line-left, .magic-line-right { display: block; height: 1px; width: 40px; background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.45)); }
-        .magic-eye { width: 24px; height: 24px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0e1710 0%, #050a06 70%, #1c1917 100%); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 0 2px #8a6c3a; }
-        .magic-eye.power-on { background: radial-gradient(circle, #092e14 0%, #16a34a 48%, #4ade80 78%, #06210e 100%); box-shadow: 0 0 14px rgba(74, 222, 128, 0.65), 0 0 0 2px #c29b50; }
+        .magic-eye-row { margin: 0.75rem 0; display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-shrink: 0; }
+        .magic-line-left { display: block; height: 1px; width: 40px; background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.45)); }
+        .magic-line-right { display: block; height: 1px; width: 40px; background: linear-gradient(270deg, transparent, rgba(245, 158, 11, 0.45)); }
+
+        .magic-eye {
+            width: 24px; height: 24px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; position: relative;
+            background: radial-gradient(circle, #0e1710 0%, #050a06 70%, #1c1917 100%);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 0 0 2px #8a6c3a; transition: all 0.4s ease;
+        }
+
+        .magic-eye.power-on {
+            background: radial-gradient(circle, #092e14 0%, #16a34a 48%, #4ade80 78%, #06210e 100%);
+            box-shadow: 0 0 14px rgba(74, 222, 128, 0.65), inset 0 0 8px rgba(0, 0, 0, 0.7), 0 0 0 2px #c29b50;
+        }
+
         .magic-eye-shadow { width: 10px; height: 10px; border-radius: 9999px; background: rgba(0, 0, 0, 0.72); transition: transform 0.3s ease; }
-        .plaque-container { width: 100%; max-width: 300px; height: 78px; margin-top: -4px; margin-bottom: 4px; z-index: 20; display: flex; align-items: center; justify-content: center; }
-        #plaqueSvg { display: block; width: 100%; height: 100%; overflow: visible; }
-        .dial-window { width: 100%; max-width: 300px; height: 140px; background: #140f0a; border-radius: 130px 130px 14px 14px; box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 0 3px #8f6b32; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; }
-        .dial-window.power-on { background: radial-gradient(circle at 50% 85%, #78420c 0%, #3d2106 55%, #1a0d03 100%); box-shadow: inset 0 0 30px rgba(251, 191, 36, 0.48), 0 0 0 3px #c9a152; }
+
+        .plaque-container {
+            width: 100%; max-width: 300px; height: 78px; flex-shrink: 0; margin-top: -4px; margin-bottom: 4px; z-index: 20;
+            pointer-events: none; user-select: none; display: flex; align-items: center; justify-content: center;
+        }
+
+        #plaqueSvg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75)); }
+
+        .dial-window {
+            width: 100%; max-width: 300px; height: 140px; flex-shrink: 0; background: #140f0a; border-radius: 130px 130px 14px 14px;
+            box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 0 3px #8f6b32; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; transition: all 0.5s ease;
+        }
+
+        .dial-window.power-on {
+            background: radial-gradient(circle at 50% 85%, #78420c 0%, #3d2106 55%, #1a0d03 100%);
+            box-shadow: inset 0 0 30px rgba(251, 191, 36, 0.48), 0 0 22px rgba(245, 158, 11, 0.25), 0 0 0 3px #c9a152;
+        }
+
         #dialSvg { display: block; width: 100%; height: 100%; }
-        .scale-labels { font-family: 'Share Tech Mono', monospace; font-size: 11px; fill: #523d28; }
+        .scale-labels { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; font-size: 11px; fill: #523d28; transition: fill 0.3s ease; }
         .scale-labels.power-on { fill: #fde68a; }
-        #tunerNeedleGroup { transform-origin: 150px 132px; }
-        .dial-digital { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+        #tunerNeedleGroup { transform-origin: 150px 132px; transition: transform 0.1s ease-out; }
+
+        .dial-digital { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
         .dial-freq-row { display: flex; align-items: baseline; gap: 4px; }
-        .freq-display { font-family: 'Share Tech Mono', monospace; font-size: 1.75rem; line-height: 1; }
-        .fm-label, .station-name { font-family: 'Share Tech Mono', monospace; font-size: 10px; text-transform: uppercase; }
-        .amber-glow { color: #fde68a; text-shadow: 0 0 8px rgba(245, 158, 11, 0.9); }
-        .amber-off { color: #423426; }
-        .controls-row { width: 100%; margin-top: 1.5rem; display: flex; align-items: flex-end; justify-content: space-around; gap: 0.5rem; }
-        .control-col-knob { width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .control-col-power { width: 112px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 4px; }
-        .bakelite-knob, .bakelite-knob-locked { width: 68px; height: 68px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #443125 0%, #1d130e 65%, #0c0806 100%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.8), 0 0 0 2px #523926; cursor: grab; touch-action: none; }
-        .bakelite-knob-locked { cursor: not-allowed; opacity: 0.94; }
-        .bakelite-center { width: 32px; height: 32px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 35%, #d4af5e, #7d591f); }
-        .knob-notch { width: 4px; height
+        .freq-display { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; font-size: 1.75rem; letter-spacing: 0.05em; line-height: 1; transition: color 0.3s ease, text-shadow 0.3s ease; }
+        .fm-label { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; font-size: 10px; transition: color 0.3s ease, text-shadow 0.3s ease; }
+        .station-name { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; margin-top: 2px; transition: color 0.3s ease, text-shadow 0.3s ease; }
+        .amber-glow { color: #fde68a; text-shadow: 0 0 8px rgba(245, 158, 11, 0.9), 0 0 14px rgba(217, 119, 6, 0.6); }
+        .amber-off { color: #423426; text-shadow: none; }
+
+        .controls-row { width: 100%; margin-top: 1.5rem; padding-top: 0.5rem; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-around; gap: 0.5rem; flex-shrink: 0; }
+        .control-col-knob { width: 96px; flex: 0 0 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .control-col-power { width: 112px; flex: 0 0 112px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 4px; }
+
+        .bakelite-knob {
+            width: 68px; height: 68px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; position: relative;
+            background: radial-gradient(circle at 35% 30%, #443125 0%, #1d130e 65%, #0c0806 100%);
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 2px 3px rgba(255, 220, 180, 0.25), 0 0 0 2px #523926;
+            cursor: grab; user-select: none; touch-action: none;
+        }
+        .bakelite-knob:active { cursor: grabbing; }
+
+        .bakelite-knob-locked {
+            width: 68px; height: 68px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; position: relative;
+            background: radial-gradient(circle at 35% 30%, #3a2a20 0%, #170f0b 65%, #090604 100%);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.8), inset 0 2px 3px rgba(255, 220, 180, 0.15), 0 0 0 2px #6e4e18;
+            cursor: not-allowed; user-select: none; opacity: 0.94;
+        }
+
+        .bakelite-center { width: 32px; height: 32px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 35%, #d4af5e, #7d591f); box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.8); }
+        .knob-notch { width: 4px; height: 16px; border-radius: 9999px; background: #fde68a; transform: translateY(-16px); box-shadow: 0 0 4px rgba(253, 230, 138, 0.8); }
+        .knob-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(253, 230, 138, 0.85); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+        .lock-icon-svg { width: 11px !important; height: 11px !important; max-width: 11px !important; max-height: 11px !important; flex-shrink: 0; display: inline-block; color: #fbbf24; fill: currentColor; }
+        .knob-badge { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; font-size: 10px; color: #fbbf24; background: rgba(0, 0, 0, 0.45); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(180, 83, 9, 0.55); white-space: nowrap; }
+
+        .power-led { width: 14px; height: 14px; border-radius: 9999px; transition: all 0.3s ease; }
+        .pilot-off { background: radial-gradient(circle at 35% 35%, #4a1515, #1f0606); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 0 1.5px #6e5226; }
+        .pilot-on { background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #b45309 100%); box-shadow: 0 0 12px #f59e0b, 0 0 22px rgba(245, 158, 11, 0.7), 0 0 0 1.5px #c9a152; }
+
+        .power-btn {
+            width: 100%; padding: 8px 10px; border-radius: 6px;
+            background: linear-gradient(180deg, #6b4823 0%, #2e1b0a 100%);
+            color: #fef3c7; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+            border: 1px solid rgba(176, 135, 66, 0.75); box-shadow: 0 4px 0 #140a04, 0 6px 12px rgba(0, 0, 0, 0.6);
+            cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .power-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #140a04; }
+
+        .live-badge { font-family: 'Share Tech Mono', 'Courier New', Courier, monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.14em; color: #78716c; white-space: nowrap; }
+        .live-badge.is-live { color: #fbbf24; }
+
+        /* Bandeja inferior para el reproductor de Caster.fm (solo se carga al encender) */
+        .stream-tray {
+            width: 100%;
+            margin-top: 0.9rem;
+            padding: 0.55rem 0.65rem;
+            border-radius: 10px;
+            background: rgba(15, 9, 6, 0.85);
+            border: 1px solid rgba(212, 165, 86, 0.35);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .stream-tray.is-open { display: flex; }
+        .stream-frame {
+            width: 100%;
+            height: 92px;
+            border: 0;
+            border-radius: 6px;
+            background: #120c08;
+        }
+        .stream-link {
+            font-size: 11px;
+            color: #fcd34d;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 639px) {
+            body { background-color: #3d1d11; background-image: none; }
+            .app-header, .vintage-table, .cathedral-base, .desktop-shadow, .desktop-indicator { display: none !important; }
+            .app-main { padding: 0; margin: 0; width: 100vw; min-height: 100dvh; }
+            .radio-stage { max-width: 100%; width: 100%; }
+            .cathedral-cabinet { width: 100vw; min-height: 100dvh; border-radius: 0; border: none; margin: 0; padding: 0; }
+            .brass-trim { min-height: 100dvh; border-radius: 0; border-top: none; border-bottom: none; justify-content: flex-start; gap: 0.85rem; padding-top: 1.5rem; padding-bottom: 5.5rem; }
+            .speaker-cloth { width: 245px; height: 158px; }
+            .controls-row { margin-top: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <p class="app-eyebrow">Modelo Catedral • Edición Clásica</p>
+        <p class="app-subtitle">Sintonizada exclusivamente en <strong class="hl-gold">103.3 FM - En La Cima FM</strong>. Enciende la válvula y gira la perilla de <strong class="hl-soft">Volumen</strong>.</p>
+    </header>
+
+    <main class="app-main">
+        <div class="radio-stage">
+            <div id="radioCabinet" class="cathedral-cabinet">
+                <div class="brass-trim">
+                    <div id="speakerCloth" class="speaker-cloth">
+                        <svg id="sunburstSvg" viewBox="0 0 260 170" width="260" height="170">
+                            <defs>
+                                <linearGradient id="woodRay" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#6b381e" /><stop offset="50%" stop-color="#3f1e0e" /><stop offset="100%" stop-color="#241007" />
+                                </linearGradient>
+                            </defs>
+                            <g stroke="url(#woodRay)" stroke-width="7" stroke-linecap="round">
+                                <line x1="130" y1="168" x2="130" y2="6" /><line x1="130" y1="168" x2="82" y2="16" /><line x1="130" y1="168" x2="178" y2="16" />
+                                <line x1="130" y1="168" x2="40" y2="46" /><line x1="130" y1="168" x2="220" y2="46" /><line x1="130" y1="168" x2="14" y2="92" />
+                                <line x1="130" y1="168" x2="246" y2="92" /><line x1="130" y1="168" x2="4" y2="136" /><line x1="130" y1="168" x2="256" y2="136" />
+                            </g>
+                            <path d="M 48 168 A 82 82 0 0 1 212 168" fill="none" stroke="#5a2e17" stroke-width="6" />
+                            <path d="M 88 168 A 42 42 0 0 1 172 168" fill="none" stroke="#6b381e" stroke-width="5" />
+                            <circle cx="130" cy="168" r="20" fill="#3a1c0e" stroke="#b08742" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <div class="center-stack">
+                        <div class="magic-eye-row">
+                            <span class="magic-line-left"></span>
+                            <div id="magicEye" class="magic-eye" title="Indicador de señal (Ojo Mágico)"><div id="magicEyeShadow" class="magic-eye-shadow"></div></div>
+                            <span class="magic-line-right"></span>
+                        </div>
+
+                        <div class="plaque-container">
+                            <svg id="plaqueSvg" viewBox="0 0 320 90" width="300" height="78">
+                                <defs>
+                                    <linearGradient id="brassPlaqueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#c9a152" /><stop offset="35%" stop-color="#f3d98c" /><stop offset="70%" stop-color="#a87b30" /><stop offset="100%" stop-color="#d4af5e" />
+                                    </linearGradient>
+                                    <path id="plaqueArc" d="M 38 66 Q 160 12 282 66" fill="none" />
+                                </defs>
+                                <path d="M 38 66 Q 160 12 282 66" fill="none" stroke="#6e4e18" stroke-width="48" stroke-linecap="round" />
+                                <path d="M 38 66 Q 160 12 282 66" fill="none" stroke="url(#brassPlaqueGrad)" stroke-width="44" stroke-linecap="round" />
+                                <circle cx="38" cy="66" r="3.5" fill="#4a2c0a" stroke="#f3d98c" stroke-width="1" />
+                                <circle cx="282" cy="66" r="3.5" fill="#4a2c0a" stroke="#f3d98c" stroke-width="1" />
+                                <text fill="#2b1806" font-size="21" font-weight="700" font-family="Cinzel, Georgia, serif" letter-spacing="0.8" dominant-baseline="central">
+                                    <textPath href="#plaqueArc" startOffset="50%" text-anchor="middle">&ldquo;

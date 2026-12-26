@@ -336,4 +336,679 @@
             max-width: 300px;
             height: 140px;
             flex-shrink: 0;
-            background: #140f
+            background: #140f0a;
+            border-radius: 130px 130px 14px 14px;
+            box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 0 3px #8f6b32;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 4px;
+            transition: all 0.5s ease;
+        }
+
+        .dial-window.power-on {
+            background: radial-gradient(circle at 50% 85%, #78420c 0%, #3d2106 55%, #1a0d03 100%);
+            box-shadow:
+                inset 0 0 30px rgba(251, 191, 36, 0.48),
+                0 0 22px rgba(245, 158, 11, 0.25),
+                0 0 0 3px #c9a152;
+        }
+
+        #dialSvg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scale-labels {
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            font-size: 11px;
+            fill: #523d28;
+            transition: fill 0.3s ease;
+        }
+
+        .scale-labels.power-on {
+            fill: #fde68a;
+        }
+
+        #tunerNeedleGroup {
+            transform-origin: 150px 132px;
+            transition: transform 0.1s ease-out;
+        }
+
+        .dial-digital {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .dial-freq-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .freq-display {
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            font-size: 1.75rem;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .fm-label {
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            font-size: 10px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .station-name {
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin-top: 2px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .amber-glow {
+            color: #fde68a;
+            text-shadow: 0 0 8px rgba(245, 158, 11, 0.9), 0 0 14px rgba(217, 119, 6, 0.6);
+        }
+
+        .amber-off {
+            color: #423426;
+            text-shadow: none;
+        }
+
+        .controls-row {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding-top: 0.5rem;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .control-col-knob {
+            width: 96px;
+            flex: 0 0 96px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .control-col-power {
+            width: 112px;
+            flex: 0 0 112px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 4px;
+        }
+
+        .bakelite-knob {
+            width: 68px;
+            height: 68px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 35% 30%, #443125 0%, #1d130e 65%, #0c0806 100%);
+            box-shadow:
+                0 8px 14px rgba(0, 0, 0, 0.8),
+                0 2px 4px rgba(0, 0, 0, 0.6),
+                inset 0 2px 3px rgba(255, 220, 180, 0.25),
+                0 0 0 2px #523926;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .bakelite-knob:active { cursor: grabbing; }
+
+        .bakelite-knob-locked {
+            width: 68px;
+            height: 68px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 35% 30%, #3a2a20 0%, #170f0b 65%, #090604 100%);
+            box-shadow:
+                0 6px 10px rgba(0, 0, 0, 0.8),
+                inset 0 2px 3px rgba(255, 220, 180, 0.15),
+                0 0 0 2px #6e4e18;
+            cursor: not-allowed;
+            user-select: none;
+            opacity: 0.94;
+        }
+
+        .bakelite-center {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 35% 35%, #d4af5e, #7d591f);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .knob-notch {
+            width: 4px;
+            height: 16px;
+            border-radius: 9999px;
+            background: #fde68a;
+            transform: translateY(-16px);
+            box-shadow: 0 0 4px rgba(253, 230, 138, 0.8);
+        }
+
+        .knob-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(253, 230, 138, 0.85);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .lock-icon-svg {
+            width: 11px !important;
+            height: 11px !important;
+            max-width: 11px !important;
+            max-height: 11px !important;
+            flex-shrink: 0;
+            display: inline-block;
+            color: #fbbf24;
+            fill: currentColor;
+        }
+
+        .knob-badge {
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            font-size: 10px;
+            color: #fbbf24;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(180, 83, 9, 0.55);
+            white-space: nowrap;
+        }
+
+        .power-led {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+
+        .pilot-off {
+            background: radial-gradient(circle at 35% 35%, #4a1515, #1f0606);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 0 1.5px #6e5226;
+        }
+
+        .pilot-on {
+            background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #b45309 100%);
+            box-shadow: 0 0 12px #f59e0b, 0 0 22px rgba(245, 158, 11, 0.7), 0 0 0 1.5px #c9a152;
+        }
+
+        .power-btn {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #6b4823 0%, #2e1b0a 100%);
+            color: #fef3c7;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: 1px solid rgba(176, 135, 66, 0.75);
+            box-shadow: 0 4px 0 #140a04, 0 6px 12px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .power-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #140a04;
+        }
+
+        .live-badge {
+            font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #78716c;
+            white-space: nowrap;
+        }
+
+        .live-badge.is-live { color: #fbbf24; }
+
+        /* Anclaje fuera de vista sin display:none para que Caster.fm inicialice */
+        .caster-anchor {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 4px;
+            height: 4px;
+            opacity: 0.001;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        @media (max-width: 639px) {
+            body {
+                background-color: #3d1d11;
+                background-image: none;
+            }
+
+            .app-header,
+            .vintage-table,
+            .cathedral-base,
+            .desktop-shadow,
+            .desktop-indicator {
+                display: none !important;
+            }
+
+            .app-main {
+                padding: 0;
+                margin: 0;
+                width: 100vw;
+                min-height: 100dvh;
+            }
+
+            .radio-stage {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .cathedral-cabinet {
+                width: 100vw;
+                min-height: 100dvh;
+                border-radius: 0;
+                border: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .brass-trim {
+                min-height: 100dvh;
+                border-radius: 0;
+                border-top: none;
+                border-bottom: none;
+                justify-content: flex-start;
+                gap: 0.85rem;
+                padding-top: 1.5rem;
+                padding-bottom: 5.5rem;
+            }
+
+            .speaker-cloth {
+                width: 245px;
+                height: 158px;
+            }
+
+            .controls-row { margin-top: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <p class="app-eyebrow">Modelo Catedral • Edición Clásica</p>
+        <p class="app-subtitle">
+            Sintonizada exclusivamente en <strong class="hl-gold">103.3 FM - En La Cima FM</strong>. Enciende la válvula y gira la perilla de <strong class="hl-soft">Volumen</strong>.
+        </p>
+    </header>
+
+    <main class="app-main">
+        <div class="radio-stage">
+
+            <div id="radioCabinet" class="cathedral-cabinet">
+                <div class="brass-trim">
+
+                    <div id="speakerCloth" class="speaker-cloth">
+                        <svg id="sunburstSvg" viewBox="0 0 260 170" width="260" height="170">
+                            <defs>
+                                <linearGradient id="woodRay" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#6b381e" />
+                                    <stop offset="50%" stop-color="#3f1e0e" />
+                                    <stop offset="100%" stop-color="#241007" />
+                                </linearGradient>
+                            </defs>
+                            <g stroke="url(#woodRay)" stroke-width="7" stroke-linecap="round">
+                                <line x1="130" y1="168" x2="130" y2="6" />
+                                <line x1="130" y1="168" x2="82" y2="16" />
+                                <line x1="130" y1="168" x2="178" y2="16" />
+                                <line x1="130" y1="168" x2="40" y2="46" />
+                                <line x1="130" y1="168" x2="220" y2="46" />
+                                <line x1="130" y1="168" x2="14" y2="92" />
+                                <line x1="130" y1="168" x2="246" y2="92" />
+                                <line x1="130" y1="168" x2="4" y2="136" />
+                                <line x1="130" y1="168" x2="256" y2="136" />
+                            </g>
+                            <path d="M 48 168 A 82 82 0 0 1 212 168" fill="none" stroke="#5a2e17" stroke-width="6" />
+                            <path d="M 88 168 A 42 42 0 0 1 172 168" fill="none" stroke="#6b381e" stroke-width="5" />
+                            <circle cx="130" cy="168" r="20" fill="#3a1c0e" stroke="#b08742" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <div class="center-stack">
+
+                        <div class="magic-eye-row">
+                            <span class="magic-line-left"></span>
+                            <div id="magicEye" class="magic-eye" title="Indicador de señal (Ojo Mágico)">
+                                <div id="magicEyeShadow" class="magic-eye-shadow"></div>
+                            </div>
+                            <span class="magic-line-right"></span>
+                        </div>
+
+                        <div class="plaque-container">
+                            <svg id="plaqueSvg" viewBox="0 0 320 90" width="300" height="78">
+                                <defs>
+                                    <linearGradient id="brassPlaqueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#c9a152" />
+                                        <stop offset="35%" stop-color="#f3d98c" />
+                                        <stop offset="70%" stop-color="#a87b30" />
+                                        <stop offset="100%" stop-color="#d4af5e" />
+                                    </linearGradient>
+                                    <path id="plaqueArc" d="M 38 66 Q 160 12 282 66" fill="none" />
+                                </defs>
+                                <path d="M 38 66 Q 160 12 282 66" fill="none" stroke="#6e4e18" stroke-width="48" stroke-linecap="round" />
+                                <path d="M 38 66 Q 160 12 282 66" fill="none" stroke="url(#brassPlaqueGrad)" stroke-width="44" stroke-linecap="round" />
+                                <circle cx="38" cy="66" r="3.5" fill="#4a2c0a" stroke="#f3d98c" stroke-width="1" />
+                                <circle cx="282" cy="66" r="3.5" fill="#4a2c0a" stroke="#f3d98c" stroke-width="1" />
+                                <text fill="#2b1806" font-size="21" font-weight="700" font-family="Cinzel, Georgia, serif" letter-spacing="0.8" dominant-baseline="central">
+                                    <textPath href="#plaqueArc" startOffset="50%" text-anchor="middle">
+                                        &ldquo;En La Cima FM&rdquo;
+                                    </textPath>
+                                </text>
+                            </svg>
+                        </div>
+
+                        <div id="dialWindow" class="dial-window">
+                            <svg id="dialSvg" viewBox="0 0 300 140" width="300" height="140">
+                                <path d="M 35 128 A 115 115 0 0 1 265 128" fill="none" stroke="#92400e" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+                                <path d="M 48 128 A 102 102 0 0 1 252 128" fill="none" stroke="#b45309" stroke-width="1" opacity="0.5" />
+
+                                <g id="scaleLabels" class="scale-labels">
+                                    <text x="38" y="102" text-anchor="middle">88</text>
+                                    <text x="64" y="62" text-anchor="middle">92</text>
+                                    <text x="108" y="34" text-anchor="middle">96</text>
+                                    <text x="150" y="24" text-anchor="middle">98</text>
+                                    <text x="195" y="34" text-anchor="middle">100</text>
+                                    <text x="236" y="62" text-anchor="middle" font-weight="bold">103.3</text>
+                                    <text x="262" y="102" text-anchor="middle">108</text>
+                                </g>
+
+                                <g id="tunerNeedleGroup" style="transform: rotate(34.45deg);">
+                                    <line x1="150" y1="132" x2="150" y2="32" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" style="filter: drop-shadow(0 0 5px rgba(239,68,68,0.9));" />
+                                    <circle cx="150" cy="132" r="6" fill="#291a0d" stroke="#c9a152" stroke-width="1.5" />
+                                </g>
+                            </svg>
+
+                            <div class="dial-digital">
+                                <div class="dial-freq-row">
+                                    <span id="freqDisplay" class="freq-display amber-off">103.3</span>
+                                    <span id="fmLabel" class="fm-label amber-off">FM</span>
+                                </div>
+                                <span id="stationName" class="station-name amber-off">APAGADO</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="controls-row">
+
+                        <div class="control-col-knob">
+                            <div id="volumeKnob" class="bakelite-knob" title="Arrastra o usa la rueda del mouse para ajustar el volumen">
+                                <div class="bakelite-center">
+                                    <div class="knob-notch"></div>
+                                </div>
+                            </div>
+                            <span class="knob-label">Volumen</span>
+                            <span id="volValue" class="knob-badge">65%</span>
+                        </div>
+
+                        <div class="control-col-power">
+                            <div id="powerLed" class="power-led pilot-off"></div>
+                            <button id="powerBtn" type="button" class="power-btn" aria-pressed="false">ENCENDER</button>
+                            <span id="liveBadge" class="live-badge">En espera</span>
+                        </div>
+
+                        <div class="control-col-knob">
+                            <div id="tuneKnob" class="bakelite-knob-locked" title="Sintonía fijada en 103.3 FM - En La Cima FM">
+                                <div class="bakelite-center">
+                                    <div class="knob-notch"></div>
+                                </div>
+                            </div>
+                            <span class="knob-label">
+                                <svg class="lock-icon-svg" width="11" height="11" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Fija
+                            </span>
+                            <span class="knob-badge">103.3 FM</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="cathedral-base"></div>
+            <div class="desktop-shadow"></div>
+
+        </div>
+
+        <div class="desktop-indicator">
+            <div class="indicator-pill">
+                <span class="pulse-dot"></span>
+                <span class="font-mono-retro" style="font-weight:700;color:#fbbf24;">103.3 FM</span>
+                <span style="color:#a8a29e;">•</span>
+                <span>En La Cima FM</span>
+                <span style="font-size:10px;color:rgba(252,211,77,0.75);text-transform:uppercase;letter-spacing:0.08em;">(Fija)</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="vintage-table"></footer>
+
+    <div id="casterAnchor" class="caster-anchor" aria-hidden="true">
+        <div
+            id="casterWidget"
+            data-type="newStreamPlayer"
+            data-publicToken="4a065a0d-ba9c-420a-b127-dc943d590119"
+            data-theme="dark"
+            data-color="e81e4d"
+            data-channelId="a381fb5a-c4b1-45a8-b2b7-70abdbbecaba"
+            data-rendered="false"
+            class="cstrEmbed">
+            <a href="https://www.caster.fm">Shoutcast Hosting</a>
+            <a href="https://www.caster.fm">Stream Hosting</a>
+            <a href="https://www.caster.fm">Radio Server Hosting</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
+    <script>
+        (function () {
+            let isPowerOn = false;
+            let volume = 0.65;
+            const FIXED_FREQUENCY = 103.3;
+
+            const radioCabinet = document.getElementById('radioCabinet');
+            const speakerCloth = document.getElementById('speakerCloth');
+            const magicEye = document.getElementById('magicEye');
+            const magicEyeShadow = document.getElementById('magicEyeShadow');
+            const dialWindow = document.getElementById('dialWindow');
+            const scaleLabels = document.getElementById('scaleLabels');
+            const tunerNeedleGroup = document.getElementById('tunerNeedleGroup');
+            const freqDisplay = document.getElementById('freqDisplay');
+            const fmLabel = document.getElementById('fmLabel');
+            const stationName = document.getElementById('stationName');
+            const liveBadge = document.getElementById('liveBadge');
+            const powerBtn = document.getElementById('powerBtn');
+            const powerLed = document.getElementById('powerLed');
+            const volumeKnob = document.getElementById('volumeKnob');
+            const volValue = document.getElementById('volValue');
+            const tuneKnob = document.getElementById('tuneKnob');
+            const casterWidget = document.getElementById('casterWidget');
+
+            function findCasterMedia() {
+                if (!casterWidget) return null;
+                const localMedia = casterWidget.querySelector('audio, video');
+                if (localMedia) return localMedia;
+                const iframes = document.querySelectorAll('iframe');
+                for (const frame of iframes) {
+                    if (frame.src && frame.src.indexOf('caster.fm') !== -1) {
+                        return frame;
+                    }
+                }
+                return null;
+            }
+
+            function applyVolume() {
+                const volKnobAngle = (volume * 270) - 135;
+                volumeKnob.style.transform = `rotate(${volKnobAngle}deg)`;
+                volValue.textContent = `${Math.round(volume * 100)}%`;
+
+                const localMedia = casterWidget && casterWidget.querySelector('audio, video');
+                if (localMedia) {
+                    try { localMedia.volume = volume; } catch (_) {}
+                }
+            }
+
+            function updateUI() {
+                freqDisplay.textContent = FIXED_FREQUENCY.toFixed(1);
+                const needleAngle = ((FIXED_FREQUENCY - 88.0) / 20.0) * 130 - 65;
+                tunerNeedleGroup.style.transform = `rotate(${needleAngle}deg)`;
+                const tuneKnobAngle = ((FIXED_FREQUENCY - 88.0) / 20.0) * 300 - 150;
+                tuneKnob.style.transform = `rotate(${tuneKnobAngle}deg)`;
+                applyVolume();
+                powerBtn.setAttribute('aria-pressed', String(isPowerOn));
+
+                const targets = [freqDisplay, fmLabel, stationName];
+                if (!isPowerOn) {
+                    radioCabinet.classList.remove('power-on');
+                    speakerCloth.classList.remove('power-on');
+                    magicEye.classList.remove('power-on');
+                    dialWindow.classList.remove('power-on');
+                    powerLed.classList.remove('pilot-on');
+                    powerLed.classList.add('pilot-off');
+                    powerBtn.textContent = 'ENCENDER';
+                    liveBadge.textContent = 'En espera';
+                    liveBadge.classList.remove('is-live');
+                    scaleLabels.classList.remove('power-on');
+                    targets.forEach(el => { el.classList.remove('amber-glow'); el.classList.add('amber-off'); });
+                    stationName.textContent = 'APAGADO';
+                    magicEyeShadow.style.transform = 'scale(1)';
+                    return;
+                }
+
+                radioCabinet.classList.add('power-on');
+                speakerCloth.classList.add('power-on');
+                magicEye.classList.add('power-on');
+                dialWindow.classList.add('power-on');
+                powerLed.classList.remove('pilot-off');
+                powerLed.classList.add('pilot-on');
+                powerBtn.textContent = 'APAGAR';
+                liveBadge.textContent = '● EN VIVO';
+                liveBadge.classList.add('is-live');
+                scaleLabels.classList.add('power-on');
+                targets.forEach(el => { el.classList.remove('amber-off'); el.classList.add('amber-glow'); });
+                stationName.textContent = 'EN LA CIMA FM';
+                magicEyeShadow.style.transform = 'scale(0.28)';
+            }
+
+            function triggerCasterPlayback(shouldPlay) {
+                try {
+                    const localMedia = casterWidget && casterWidget.querySelector('audio, video');
+                    if (localMedia) {
+                        localMedia.volume = volume;
+                        if (shouldPlay) {
+                            localMedia.play().catch(() => {});
+                        } else {
+                            localMedia.pause();
+                        }
+                        return true;
+                    }
+
+                    const btn = casterWidget && casterWidget.querySelector('button, [role="button"], .play-btn, .cstrPlay');
+                    if (btn) {
+                        btn.click();
+                        return true;
+                    }
+
+                    const frame = findCasterMedia();
+                    if (frame && frame.contentWindow) {
+                        frame.contentWindow.postMessage(
+                            JSON.stringify({ action: shouldPlay ? 'play' : 'pause' }),
+                            '*'
+                        );
+                        return true;
+                    }
+                } catch (_) {}
+                return false;
+            }
+
+            function makeKnobInteractive(element, onDelta) {
+                let isDragging = false, startX = 0, startY = 0;
+                const startDrag = (x, y) => { isDragging = true; startX = x; startY = y; };
+                const moveDrag = (x, y) => {
+                    if (!isDragging) return;
+                    const d = Math.abs(x - startX) >= Math.abs(y - startY) ? (x - startX) : (startY - y);
+                    startX = x; startY = y;
+                    onDelta(d);
+                };
+                element.addEventListener('mousedown', (e) => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
+                window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+                window.addEventListener('mouseup', () => { isDragging = false; });
+                element.addEventListener('touchstart', (e) => { if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                window.addEventListener('touchmove', (e) => { if (isDragging && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                window.addEventListener('touchend', () => { isDragging = false; });
+                element.addEventListener('wheel', (e) => { e.preventDefault(); onDelta(e.deltaY < 0 ? 7 : -7); }, { passive: false });
+            }
+
+            makeKnobInteractive(volumeKnob, (delta) => {
+                volume = Math.max(0, Math.min(1, volume + delta * 0.008));
+                applyVolume();
+            });
+
+            powerBtn.addEventListener('click', () => {
+                isPowerOn = !isPowerOn;
+                updateUI();
+                const ok = triggerCasterPlayback(isPowerOn);
+                if (isPowerOn && !ok) {
+                    setTimeout(() => {
+                        triggerCasterPlayback(true);
+                    }, 800);
+                }
+            });
+
+            updateUI();
+        })();
+    </script>
+</body>
+</html>

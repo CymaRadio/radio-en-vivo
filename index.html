@@ -603,22 +603,6 @@
 
         .live-badge.is-live { color: #fbbf24; }
 
-        .caster-stealth-host {
-            position: fixed;
-            width: 1px;
-            height: 1px;
-            left: -9999px;
-            top: 0;
-            opacity: 0.001;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        #casterWidget, #casterWidget * {
-            max-width: 1px !important;
-            max-height: 1px !important;
-        }
-
         @media (max-width: 639px) {
             body {
                 background-color: #3d1d11;
@@ -835,28 +819,15 @@
 
     <footer class="vintage-table"></footer>
 
-    <div class="caster-stealth-host" aria-hidden="true">
-        <div
-            id="casterWidget"
-            data-type="newStreamPlayer"
-            data-publicToken="4a065a0d-ba9c-420a-b127-dc943d590119"
-            data-theme="dark"
-            data-color="e81e4d"
-            data-channelId="a381fb5a-c4b1-45a8-b2b7-70abdbbecaba"
-            data-rendered="false"
-            class="cstrEmbed">
-            <a href="https://www.caster.fm">Shoutcast Hosting</a>
-            <a href="https://www.caster.fm">Stream Hosting</a>
-            <a href="https://www.caster.fm">Radio Server Hosting</a>
-        </div>
-    </div>
+    <audio id="fmAudio" preload="none" crossorigin="anonymous"></audio>
 
-    <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
     <script>
         (function () {
+            const STREAM_URL = "https://celebrities-myth-copyrights-pix.trycloudflare.com/stream";
+            const FIXED_FREQUENCY = 103.3;
+
             let isPowerOn = false;
             let volume = 0.65;
-            const FIXED_FREQUENCY = 103.3;
 
             const radioCabinet = document.getElementById('radioCabinet');
             const speakerCloth = document.getElementById('speakerCloth');
@@ -874,16 +845,12 @@
             const volumeKnob = document.getElementById('volumeKnob');
             const volValue = document.getElementById('volValue');
             const tuneKnob = document.getElementById('tuneKnob');
-            const widget = document.getElementById('casterWidget');
+            const fmAudio = document.getElementById('fmAudio');
 
             function applyVolume() {
                 volumeKnob.style.transform = `rotate(${(volume * 270) - 135}deg)`;
                 volValue.textContent = `${Math.round(volume * 100)}%`;
-
-                const media = widget && widget.querySelector('audio, video');
-                if (media) {
-                    try { media.volume = volume; } catch (_) {}
-                }
+                fmAudio.volume = volume;
             }
 
             function updateUI() {
@@ -911,59 +878,36 @@
                 magicEyeShadow.style.transform = isPowerOn ? 'scale(0.28)' : 'scale(1)';
             }
 
-            function findPlayableTarget() {
-                if (!widget) return null;
-                const media = widget.querySelector('audio, video');
-                if (media) return { type: 'media', el: media };
+            function syncAudio(shouldPlay) {
+                fmAudio.volume = volume;
 
-                const btn = widget.querySelector(
-                    'button, [role="button"], .cstrPlay, .play-btn, [class*="play"]'
-                );
-                if (btn) return { type: 'button', el: btn };
-
-                const frame = widget.querySelector('iframe') || document.querySelector('iframe[src*="caster.fm"]');
-                if (frame) return { type: 'iframe', el: frame };
-
-                return null;
+                if (shouldPlay) {
+                    fmAudio.src = `${STREAM_URL}?t=${Date.now()}`;
+                    fmAudio.load();
+                    const playPromise = fmAudio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {
+                            liveBadge.textContent = 'Sin señal / error';
+                        });
+                    }
+                } else {
+                    fmAudio.pause();
+                    fmAudio.removeAttribute('src');
+                    fmAudio.load();
+                }
             }
 
-            function pressCasterPlay(shouldPlay, attempt = 0) {
-                const target = findPlayableTarget();
-
-                if (target && target.type === 'media') {
-                    try {
-                        target.el.volume = volume;
-                        if (shouldPlay) {
-                            const p = target.el.play();
-                            if (p && typeof p.catch === 'function') {
-                                p.catch(() => {
-                                    if (liveBadge) liveBadge.textContent = 'Bloqueado por navegador';
-                                });
-                            }
-                        } else {
-                            target.el.pause();
-                        }
-                        return true;
-                    } catch (_) {}
+            fmAudio.addEventListener('error', () => {
+                if (isPowerOn) {
+                    liveBadge.textContent = 'Túnel caído';
                 }
+            });
 
-                if (target && target.type === 'button') {
-                    try {
-                        target.el.click();
-                        return true;
-                    } catch (_) {}
+            fmAudio.addEventListener('playing', () => {
+                if (isPowerOn) {
+                    liveBadge.textContent = '● EN VIVO';
                 }
-
-                if (shouldPlay && attempt < 4) {
-                    setTimeout(() => pressCasterPlay(true, attempt + 1), 450);
-                    return false;
-                }
-
-                if (shouldPlay && liveBadge) {
-                    liveBadge.textContent = 'Requiere clic en widget';
-                }
-                return false;
-            }
+            });
 
             function makeKnobInteractive(element, onDelta) {
                 let isDragging = false, startX = 0, startY = 0;
@@ -991,7 +935,7 @@
             powerBtn.addEventListener('click', () => {
                 isPowerOn = !isPowerOn;
                 updateUI();
-                pressCasterPlay(isPowerOn, 0);
+                syncAudio(isPowerOn);
             });
 
             updateUI();
